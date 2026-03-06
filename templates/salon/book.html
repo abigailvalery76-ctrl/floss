@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Appointment - FLOSS AND FLAUNT</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+    <header>
+        <h1>FLOSS AND FLAUNT <span class="butterfly">🦋</span></h1>
+    </header>
+    <h1>Book an Appointment</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label>Customer Name:</label>
+        <input type="text" name="customer_name" required><br>
+        <label>Phone:</label>
+        <input type="text" name="phone" required><br>
+        <label>Service:</label>
+        <select name="service" required>
+            {% for service in services %}
+            <option value="{{ service.id }}">{{ service.name }} - ${{ service.price }}</option>
+            {% endfor %}
+        </select><br>
+        <label>Date:</label>
+        <input type="datetime-local" name="date" required><br>
+        <button type="submit">Book and Pay</button>
+    </form>
+    <footer>
+        <p>Contact Us: Phone: +254 123 456 789 | Email: info@flossandflaunt.com | Address: 123 Salon Street, Nairobi</p>
+    </footer>
+</body>
+</html>

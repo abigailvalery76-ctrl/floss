@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FLOSS AND FLAUNT</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+    <header>
+        <h1>FLOSS AND FLAUNT <span class="butterfly">🦋</span></h1>
+    </header>
+    <h2>Our Services</h2>
+    <ul>
+        {% for service in services %}
+        <li>{{ service.name }} - ${{ service.price }}</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'book_appointment' %}">Book an Appointment</a>
+    <footer>
+        <p>Contact Us: Phone: +254 123 456 789 | Email: info@flossandflaunt.com | Address: 123 Salon Street, Nairobi</p>
+    </footer>
+</body>
+</html>
